@@ -1,0 +1,21 @@
+flowchart TD
+B[(Unmatched Backlog)] --> M[Manual analysis]
+B --> D[Optional weekly LLM discovery]
+T[(Catalog)] --> D
+D --> P[Proposals]
+P --> H{Human review}
+M --> H
+H -->|Reject| Z[End]
+H -->|New or merge| U[Update catalog]
+H -->|Map existing| R[Reconcile observations]
+H -->|Edit or deactivate| E[Update catalog definition]
+U --> T
+U --> R
+R --> O[(Observations)]
+R --> S[Resolve backlog records]
+S --> B
+R --> Q[Refresh affected rankings]
+E --> T
+E -->|Status change| Q
+E -->|Label or prompt only| Z
+Q --> Z
