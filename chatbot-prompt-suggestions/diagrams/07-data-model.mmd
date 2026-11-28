@@ -1,0 +1,69 @@
+erDiagram
+TOPIC {
+ string topic_id PK
+ string name
+ string label
+ string description
+ string prompt_template
+ string status
+ int version
+}
+TOPIC_OBSERVATION {
+ string observation_id PK
+ string topic_id FK
+ string message_id
+ string conversation_id
+ string user_id
+ string page_id
+ datetime observed_at
+}
+UNMATCHED_INTENT {
+ string backlog_id PK
+ string message_id
+ string conversation_id
+ string user_id
+ string page_id
+ string extracted_intent
+ string status
+ string resolved_topic_id FK
+ datetime observed_at
+}
+PERSONAL_RANKING {
+ string ranking_id PK
+ string user_id
+ string page_id
+ datetime computed_at
+ string algorithm_version
+ int catalog_version
+}
+PAGE_RANKING {
+ string ranking_id PK
+ string page_id
+ datetime computed_at
+ string algorithm_version
+ int catalog_version
+}
+PERSONAL_RANKING_ITEM {
+ string ranking_id FK
+ string topic_id FK
+ int rank
+ float score
+}
+PAGE_RANKING_ITEM {
+ string ranking_id FK
+ string topic_id FK
+ int rank
+ float score
+}
+PROCESSING_STATE {
+ string processing_scope PK
+ string checkpoint
+ string status
+ datetime updated_at
+}
+TOPIC ||--o{ TOPIC_OBSERVATION : classifies
+TOPIC o|--o{ UNMATCHED_INTENT : resolves
+PERSONAL_RANKING ||--o{ PERSONAL_RANKING_ITEM : contains
+PAGE_RANKING ||--o{ PAGE_RANKING_ITEM : contains
+TOPIC ||--o{ PERSONAL_RANKING_ITEM : appears_in
+TOPIC ||--o{ PAGE_RANKING_ITEM : appears_in
