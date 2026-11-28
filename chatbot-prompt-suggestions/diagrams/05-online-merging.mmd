@@ -1,0 +1,11 @@
+flowchart TD
+A[Request] --> B[Load both rankings]
+B --> C[Filter inactive and unauthorized topics]
+C --> D[Select up to 3 unique personal topics]
+D --> E[Fill from page ranking skipping duplicates]
+E --> F{Five selected?}
+F -->|No| G[Fill from remaining personal candidates]
+G --> H[Use eligible defaults if needed]
+H --> I[Resolve labels and prompts]
+F -->|Yes| I
+I --> J[Return zero to five suggestions]
