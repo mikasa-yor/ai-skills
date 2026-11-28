@@ -1,0 +1,36 @@
+sequenceDiagram
+participant DB as Chat History
+participant C as Classification Worker
+participant L as LLM
+participant O as Observations
+participant B as Backlog
+participant R as Ranking Worker
+participant S as Ranking Store
+participant H as Human Reviewer
+participant T as Catalog
+participant A as Suggestion API
+Note over DB,S: Daily offline processing
+C->>DB: Fetch unprocessed messages
+C->>T: Load active topics
+C->>L: Classify
+L-->>C: Matched and unmatched intents
+C->>O: Persist matches
+C->>B: Persist unmatched
+Note over C: Commit processing state
+C->>R: Refresh rankings
+R->>O: Read observations
+R->>T: Read active topics
+R->>S: Publish both rankings
+Note over S,A: Online serving
+A->>S: Read rankings
+A->>T: Resolve definitions
+Note over A: Merge and deduplicate
+Note over H,T: Periodic governance
+H->>B: Review backlog
+H->>T: Approve changes
+opt Historical mapping changes
+H->>O: Reconcile observations
+H->>B: Resolve records
+H->>R: Refresh affected rankings
+R->>S: Publish updated rankings
+end
