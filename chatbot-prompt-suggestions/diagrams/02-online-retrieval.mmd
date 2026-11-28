@@ -1,0 +1,25 @@
+sequenceDiagram
+actor User
+participant UI as Chatbot UI
+participant API as Suggestion API
+participant P as Personal Rankings
+participant G as Page Rankings
+participant T as Topic Catalog
+User->>UI: Open panel
+UI->>API: GET suggestions(pageId)
+Note over API: Authenticate and authorize page
+par Personal
+API->>P: Get user and page ranking
+P-->>API: Candidates
+and Page
+API->>G: Get page ranking
+G-->>API: Candidates
+end
+API->>T: Resolve candidate definitions
+T-->>API: Labels, prompts, statuses
+Note over API: Filter, select up to 3 personal, fill from page, deduplicate
+Note over API: Additional personal candidates or defaults if needed
+API-->>UI: Zero to five suggestions
+UI-->>User: Render chips
+User->>UI: Select suggestion
+Note over UI: Resolve approved context and populate or submit

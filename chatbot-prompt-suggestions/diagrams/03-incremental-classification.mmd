@@ -1,0 +1,20 @@
+flowchart TD
+A[Daily job] --> B[Fetch unprocessed messages]
+B --> C{Messages available?}
+C -->|Yes| D[Load context and active catalog]
+D --> E[Parallel LLM classification]
+E --> F{Valid structured output?}
+F -->|No| G[Retry or record failure]
+G -->|Retryable| E
+G -->|Exhausted| H[Retain failed work for retry]
+F -->|Yes| I[For each extracted intent]
+I --> J{Matched?}
+J -->|Yes| K[Persist observation]
+J -->|No or ambiguous| L[Persist backlog]
+K --> M[Confirm all batch results durable]
+L --> M
+I -->|No intents| M
+M --> N[Advance safe checkpoint]
+N --> B
+C -->|No| R[Refresh rankings]
+H --> Z[Report partial failure]

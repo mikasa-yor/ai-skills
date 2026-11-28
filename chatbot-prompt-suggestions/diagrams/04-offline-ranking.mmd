@@ -1,0 +1,14 @@
+flowchart TD
+A[Refresh trigger] --> B[Filter active eligible observations and deduplicate]
+O[(Observations)] --> B
+T[(Catalog)] --> B
+B --> P[Group by user page topic]
+B --> G[Group by page topic]
+P --> PS[Compute decayed frequency]
+G --> GS[Compute decayed frequency]
+C[Ranking configuration] --> PS
+C --> GS
+PS --> PT[Stable sort and publish]
+GS --> GT[Stable sort and publish]
+PT --> PR[(Personal Rankings)]
+GT --> GR[(Page Rankings)]
