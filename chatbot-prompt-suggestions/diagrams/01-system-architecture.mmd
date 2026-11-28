@@ -1,0 +1,31 @@
+flowchart TB
+subgraph Online
+UI[Chatbot UI] --> API[Suggestion API]
+API --> M[Merge and deduplicate]
+M --> UI
+end
+subgraph Offline
+H[(Chat History)] --> C[Classification Worker]
+T[(Topic Catalog)] --> C
+C <--> L[LLM]
+C <--> S[(Processing State)]
+C --> O[(Observations)]
+C --> B[(Unmatched Backlog)]
+C --> R[Ranking Worker]
+O --> R
+T --> R
+R --> P[(Personal Rankings)]
+R --> G[(Page Rankings)]
+end
+P --> API
+G --> API
+T --> API
+B --> V[Human Review]
+B --> D[Optional LLM Discovery]
+T --> D
+D --> V
+V --> T
+V --> X[Historical Reconciliation]
+X --> O
+X --> B
+X --> R
